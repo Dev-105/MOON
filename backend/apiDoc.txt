@@ -1,0 +1,808 @@
+# MAstage Backend API Documentation
+Base URL: http://localhost/mastage/backend/
+Format: All endpoints use GET/POST parameters with ?action=action_name
+
+Note: All POST requests can send data as JSON in request body or as form-data
+
+================================================================================
+# AUTHENTICATION ENDPOINTS
+================================================================================
+
+## 1. User Login
+URL: http://localhost/mastage/backend/?action=login
+Method: POST
+Attributes:
+- email (required): User email
+- password (required): User password
+Order: email, password
+Response: Returns user data without password on success
+
+Example:
+fetch('http://localhost/mastage/backend/?action=login', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+        email: 'student@example.com',
+        password: 'password123'
+    })
+})
+
+================================================================================
+# USER ENDPOINTS
+================================================================================
+
+## 1. Get All Users
+URL: http://localhost/mastage/backend/?action=index-user
+Method: GET
+Optional Parameters:
+- role: Filter by role (etudiant, encadrant, admin)
+- search: Search by name, email, or city
+Order: role, search
+Response: Array of users
+
+Example:
+fetch('http://localhost/mastage/backend/?action=index-user?role=etudiant&search=john')
+
+## 2. Get Single User
+URL: http://localhost/mastage/backend/?action=show-user
+Method: GET
+Attributes:
+- id (required): User ID
+Order: id
+Response: Single user object
+
+Example:
+fetch('http://localhost/mastage/backend/?action=show-user&id=1')
+
+## 3. Create User
+URL: http://localhost/mastage/backend/?action=store-user
+Method: POST
+Attributes:
+- first_name (required): First name
+- last_name (required): Last name
+- email (required): Email address
+- password (required): Password
+- role: User role (default: etudiant)
+- phone: Phone number
+- ville: City
+Order: first_name, last_name, email, password, role, phone, ville
+Response: Success/error message
+
+Example:
+fetch('http://localhost/mastage/backend/?action=store-user', {
+    method: 'POST',
+    body: JSON.stringify({
+        first_name: 'John',
+        last_name: 'Doe',
+        email: 'john@example.com',
+        password: 'password123',
+        role: 'etudiant',
+        phone: '0123456789',
+        ville: 'Paris'
+    })
+})
+
+## 4. Update User
+URL: http://localhost/mastage/backend/?action=update-user
+Method: POST
+Attributes:
+- id (required): User ID
+- first_name: First name
+- last_name: Last name
+- email: Email address
+- password: New password (if changing)
+- role: User role
+- phone: Phone number
+- ville: City
+Order: id, first_name, last_name, email, password, role, phone, ville
+Response: Success/error message
+
+Example:
+fetch('http://localhost/mastage/backend/?action=update-user', {
+    method: 'POST',
+    body: JSON.stringify({
+        id: 1,
+        first_name: 'John',
+        last_name: 'Smith',
+        email: 'john.smith@example.com'
+    })
+})
+
+## 5. Delete User
+URL: http://localhost/mastage/backend/?action=delete-user
+Method: POST
+Attributes:
+- id (required): User ID
+Order: id
+Response: Success/error message
+
+Example:
+fetch('http://localhost/mastage/backend/?action=delete-user', {
+    method: 'POST',
+    body: JSON.stringify({id: 1})
+})
+
+================================================================================
+# COMPANY ENDPOINTS
+================================================================================
+
+## 1. Get All Companies
+URL: http://localhost/mastage/backend/?action=index-company
+Method: GET
+Optional Parameters:
+- search: Search by name, email, or city
+Order: search
+Response: Array of companies
+
+Example:
+fetch('http://localhost/mastage/backend/?action=index-company?search=tech')
+
+## 2. Get Single Company
+URL: http://localhost/mastage/backend/?action=show-company
+Method: GET
+Attributes:
+- id (required): Company ID
+Order: id
+Response: Single company object
+
+Example:
+fetch('http://localhost/mastage/backend/?action=show-company&id=1')
+
+## 3. Create Company
+URL: http://localhost/mastage/backend/?action=store-company
+Method: POST
+Attributes:
+- nom (required): Company name
+- email (required): Company email
+- password (required): Password
+- phone: Phone number
+- ville: City
+- description: Company description
+Order: nom, email, password, phone, ville, description
+Response: Success/error message
+
+Example:
+fetch('http://localhost/mastage/backend/?action=store-company', {
+    method: 'POST',
+    body: JSON.stringify({
+        nom: 'Tech Corp',
+        email: 'contact@techcorp.com',
+        password: 'password123',
+        phone: '0123456789',
+        ville: 'Lyon',
+        description: 'Technology company'
+    })
+})
+
+## 4. Update Company
+URL: http://localhost/mastage/backend/?action=update-company
+Method: POST
+Attributes:
+- id (required): Company ID
+- nom: Company name
+- email: Company email
+- password: New password
+- phone: Phone number
+- ville: City
+- description: Company description
+Order: id, nom, email, password, phone, ville, description
+Response: Success/error message
+
+Example:
+fetch('http://localhost/mastage/backend/?action=update-company', {
+    method: 'POST',
+    body: JSON.stringify({
+        id: 1,
+        nom: 'Tech Corporation',
+        description: 'Updated description'
+    })
+})
+
+## 5. Delete Company
+URL: http://localhost/mastage/backend/?action=delete-company
+Method: POST
+Attributes:
+- id (required): Company ID
+Order: id
+Response: Success/error message
+
+Example:
+fetch('http://localhost/mastage/backend/?action=delete-company', {
+    method: 'POST',
+    body: JSON.stringify({id: 1})
+})
+
+================================================================================
+# OFFER ENDPOINTS
+================================================================================
+
+## 1. Get All Offers
+URL: http://localhost/mastage/backend/?action=index-offer
+Method: GET
+Optional Parameters:
+- entreprise_id: Filter by company ID
+- statut: Filter by status (ouverte, fermee)
+- search: Search by title or description
+Order: entreprise_id, statut, search
+Response: Array of offers
+
+Example:
+fetch('http://localhost/mastage/backend/?action=index-offer?statut=ouverte&search=developer')
+
+## 2. Get Single Offer
+URL: http://localhost/mastage/backend/?action=show-offer
+Method: GET
+Attributes:
+- id (required): Offer ID
+Order: id
+Response: Single offer object
+
+Example:
+fetch('http://localhost/mastage/backend/?action=show-offer&id=1')
+
+## 3. Create Offer
+URL: http://localhost/mastage/backend/?action=store-offer
+Method: POST
+Attributes:
+- entreprise_id (required): Company ID
+- titre (required): Offer title
+- description: Offer description
+- duree: Duration in days
+- competences: Required skills
+- nb_places: Number of places (default: 1)
+- statut: Status (default: ouverte)
+Order: entreprise_id, titre, description, duree, competences, nb_places, statut
+Response: Success/error message
+
+Example:
+fetch('http://localhost/mastage/backend/?action=store-offer', {
+    method: 'POST',
+    body: JSON.stringify({
+        entreprise_id: 1,
+        titre: 'Web Developer Internship',
+        description: 'Looking for web developer intern',
+        duree: 90,
+        competences: 'HTML, CSS, JavaScript',
+        nb_places: 2,
+        statut: 'ouverte'
+    })
+})
+
+## 4. Update Offer
+URL: http://localhost/mastage/backend/?action=update-offer
+Method: POST
+Attributes:
+- id (required): Offer ID
+- titre: Offer title
+- description: Offer description
+- duree: Duration in days
+- competences: Required skills
+- nb_places: Number of places
+- statut: Status
+Order: id, titre, description, duree, competences, nb_places, statut
+Response: Success/error message
+
+Example:
+fetch('http://localhost/mastage/backend/?action=update-offer', {
+    method: 'POST',
+    body: JSON.stringify({
+        id: 1,
+        statut: 'fermee',
+        nb_places: 3
+    })
+})
+
+## 5. Delete Offer
+URL: http://localhost/mastage/backend/?action=delete-offer
+Method: POST
+Attributes:
+- id (required): Offer ID
+Order: id
+Response: Success/error message
+
+Example:
+fetch('http://localhost/mastage/backend/?action=delete-offer', {
+    method: 'POST',
+    body: JSON.stringify({id: 1})
+})
+
+## 6. Search Offers
+URL: http://localhost/mastage/backend/?action=search-offer
+Method: POST
+Attributes:
+- search: Search term
+- ville: City filter
+- duree_min: Minimum duration
+- duree_max: Maximum duration
+- statut: Status filter
+Order: search, ville, duree_min, duree_max, statut
+Response: Array of offers
+
+Example:
+fetch('http://localhost/mastage/backend/?action=search-offer', {
+    method: 'POST',
+    body: JSON.stringify({
+        search: 'developer',
+        ville: 'Paris',
+        duree_min: 60,
+        statut: 'ouverte'
+    })
+})
+
+## 7. Get Available Places
+URL: http://localhost/mastage/backend/?action=places-offer
+Method: GET
+Attributes:
+- offre_id (required): Offer ID
+Order: offre_id
+Response: Number of available places
+
+Example:
+fetch('http://localhost/mastage/backend/?action=places-offer&offre_id=1')
+
+================================================================================
+# CANDIDATURE ENDPOINTS
+================================================================================
+
+## 1. Get All Candidatures
+URL: http://localhost/mastage/backend/?action=index-candidature
+Method: GET
+Optional Parameters:
+- etudiant_id: Filter by student ID
+- offre_id: Filter by offer ID
+- statut: Filter by status (en_attente, acceptee, refusee)
+Order: etudiant_id, offre_id, statut
+Response: Array of candidatures
+
+Example:
+fetch('http://localhost/mastage/backend/?action=index-candidature?etudiant_id=1&statut=en_attente')
+
+## 2. Get Single Candidature
+URL: http://localhost/mastage/backend/?action=show-candidature
+Method: GET
+Attributes:
+- id (required): Candidature ID
+Order: id
+Response: Single candidature object
+
+Example:
+fetch('http://localhost/mastage/backend/?action=show-candidature&id=1')
+
+## 3. Create Candidature
+URL: http://localhost/mastage/backend/?action=store-candidature
+Method: POST
+Attributes:
+- etudiant_id (required): Student ID
+- offre_id (required): Offer ID
+- statut: Status (default: en_attente)
+Order: etudiant_id, offre_id, statut
+Response: Success/error message
+
+Example:
+fetch('http://localhost/mastage/backend/?action=store-candidature', {
+    method: 'POST',
+    body: JSON.stringify({
+        etudiant_id: 1,
+        offre_id: 1,
+        statut: 'en_attente'
+    })
+})
+
+## 4. Update Candidature Status
+URL: http://localhost/mastage/backend/?action=update-candidature
+Method: POST
+Attributes:
+- id (required): Candidature ID
+- statut (required): New status
+Order: id, statut
+Response: Success/error message
+
+Example:
+fetch('http://localhost/mastage/backend/?action=update-candidature', {
+    method: 'POST',
+    body: JSON.stringify({
+        id: 1,
+        statut: 'acceptee'
+    })
+})
+
+## 5. Delete Candidature
+URL: http://localhost/mastage/backend/?action=delete-candidature
+Method: POST
+Attributes:
+- id (required): Candidature ID
+Order: id
+Response: Success/error message
+
+Example:
+fetch('http://localhost/mastage/backend/?action=delete-candidature', {
+    method: 'POST',
+    body: JSON.stringify({id: 1})
+})
+
+## 6. Get Student Candidatures
+URL: http://localhost/mastage/backend/?action=student-candidatures
+Method: GET
+Attributes:
+- etudiant_id (required): Student ID
+Order: etudiant_id
+Response: Array of student's candidatures
+
+Example:
+fetch('http://localhost/mastage/backend/?action=student-candidatures&etudiant_id=1')
+
+## 7. Get Offer Candidatures
+URL: http://localhost/mastage/backend/?action=offer-candidatures
+Method: GET
+Attributes:
+- offre_id (required): Offer ID
+Order: offre_id
+Response: Array of candidatures for an offer
+
+Example:
+fetch('http://localhost/mastage/backend/?action=offer-candidatures&offre_id=1')
+
+================================================================================
+# STAGE ENDPOINTS
+================================================================================
+
+## 1. Get All Stages
+URL: http://localhost/mastage/backend/?action=index-stage
+Method: GET
+Optional Parameters:
+- etudiant_id: Filter by student ID
+- entreprise_id: Filter by company ID
+- encadrant_id: Filter by supervisor ID
+- etat: Filter by state (en_cours, termine, cloture)
+Order: etudiant_id, entreprise_id, encadrant_id, etat
+Response: Array of stages
+
+Example:
+fetch('http://localhost/mastage/backend/?action=index-stage?etat=en_cours')
+
+## 2. Get Single Stage
+URL: http://localhost/mastage/backend/?action=show-stage
+Method: GET
+Attributes:
+- id (required): Stage ID
+Order: id
+Response: Single stage object
+
+Example:
+fetch('http://localhost/mastage/backend/?action=show-stage&id=1')
+
+## 3. Create Stage
+URL: http://localhost/mastage/backend/?action=store-stage
+Method: POST
+Attributes:
+- etudiant_id (required): Student ID
+- entreprise_id (required): Company ID
+- encadrant_id: Supervisor ID
+- offre_id: Offer ID
+- date_debut: Start date (YYYY-MM-DD)
+- date_fin: End date (YYYY-MM-DD)
+- etat: State (default: en_cours)
+Order: etudiant_id, entreprise_id, encadrant_id, offre_id, date_debut, date_fin, etat
+Response: Success/error message
+
+Example:
+fetch('http://localhost/mastage/backend/?action=store-stage', {
+    method: 'POST',
+    body: JSON.stringify({
+        etudiant_id: 1,
+        entreprise_id: 1,
+        encadrant_id: 2,
+        date_debut: '2024-01-15',
+        date_fin: '2024-04-15',
+        etat: 'en_cours'
+    })
+})
+
+## 4. Update Stage
+URL: http://localhost/mastage/backend/?action=update-stage
+Method: POST
+Attributes:
+- id (required): Stage ID
+- encadrant_id: Supervisor ID
+- date_debut: Start date
+- date_fin: End date
+- etat: State
+- note_finale: Final grade
+Order: id, encadrant_id, date_debut, date_fin, etat, note_finale
+Response: Success/error message
+
+Example:
+fetch('http://localhost/mastage/backend/?action=update-stage', {
+    method: 'POST',
+    body: JSON.stringify({
+        id: 1,
+        etat: 'termine',
+        note_finale: 16.5
+    })
+})
+
+## 5. Delete Stage
+URL: http://localhost/mastage/backend/?action=delete-stage
+Method: POST
+Attributes:
+- id (required): Stage ID
+Order: id
+Response: Success/error message
+
+Example:
+fetch('http://localhost/mastage/backend/?action=delete-stage', {
+    method: 'POST',
+    body: JSON.stringify({id: 1})
+})
+
+## 6. Get Stage Details
+URL: http://localhost/mastage/backend/?action=stage-details
+Method: GET
+Attributes:
+- stage_id (required): Stage ID
+Order: stage_id
+Response: Detailed stage information
+
+Example:
+fetch('http://localhost/mastage/backend/?action=stage-details&stage_id=1')
+
+================================================================================
+# EVALUATION ENDPOINTS
+================================================================================
+
+## 1. Get All Evaluations
+URL: http://localhost/mastage/backend/?action=index-evaluation
+Method: GET
+Optional Parameters:
+- stage_id: Filter by stage ID
+- type: Filter by type (entreprise, pedagogique)
+Order: stage_id, type
+Response: Array of evaluations
+
+Example:
+fetch('http://localhost/mastage/backend/?action=index-evaluation?stage_id=1&type=entreprise')
+
+## 2. Get Single Evaluation
+URL: http://localhost/mastage/backend/?action=show-evaluation
+Method: GET
+Attributes:
+- id (required): Evaluation ID
+Order: id
+Response: Single evaluation object
+
+Example:
+fetch('http://localhost/mastage/backend/?action=show-evaluation&id=1')
+
+## 3. Create Evaluation
+URL: http://localhost/mastage/backend/?action=store-evaluation
+Method: POST
+Attributes:
+- stage_id (required): Stage ID
+- type (required): Type (entreprise, pedagogique)
+- note (required): Grade (0-20)
+- commentaire: Comments
+Order: stage_id, type, note, commentaire
+Response: Success/error message
+
+Example:
+fetch('http://localhost/mastage/backend/?action=store-evaluation', {
+    method: 'POST',
+    body: JSON.stringify({
+        stage_id: 1,
+        type: 'entreprise',
+        note: 18.5,
+        commentaire: 'Excellent work'
+    })
+})
+
+## 4. Update Evaluation
+URL: http://localhost/mastage/backend/?action=update-evaluation
+Method: POST
+Attributes:
+- id (required): Evaluation ID
+- note: Grade
+- commentaire: Comments
+Order: id, note, commentaire
+Response: Success/error message
+
+Example:
+fetch('http://localhost/mastage/backend/?action=update-evaluation', {
+    method: 'POST',
+    body: JSON.stringify({
+        id: 1,
+        note: 19.0,
+        commentaire: 'Updated comment'
+    })
+})
+
+## 5. Delete Evaluation
+URL: http://localhost/mastage/backend/?action=delete-evaluation
+Method: POST
+Attributes:
+- id (required): Evaluation ID
+Order: id
+Response: Success/error message
+
+Example:
+fetch('http://localhost/mastage/backend/?action=delete-evaluation', {
+    method: 'POST',
+    body: JSON.stringify({id: 1})
+})
+
+## 6. Get Stage Evaluations
+URL: http://localhost/mastage/backend/?action=stage-evaluations
+Method: GET
+Attributes:
+- stage_id (required): Stage ID
+Order: stage_id
+Response: Array of evaluations for a stage
+
+Example:
+fetch('http://localhost/mastage/backend/?action=stage-evaluations&stage_id=1')
+
+================================================================================
+# RAPPORT ENDPOINTS
+================================================================================
+
+## 1. Get All Reports
+URL: http://localhost/mastage/backend/?action=index-rapport
+Method: GET
+Optional Parameters:
+- stage_id: Filter by stage ID
+Order: stage_id
+Response: Array of reports
+
+Example:
+fetch('http://localhost/mastage/backend/?action=index-rapport?stage_id=1')
+
+## 2. Get Single Report
+URL: http://localhost/mastage/backend/?action=show-rapport
+Method: GET
+Attributes:
+- id (required): Report ID
+Order: id
+Response: Single report object
+
+Example:
+fetch('http://localhost/mastage/backend/?action=show-rapport&id=1')
+
+## 3. Create Report
+URL: http://localhost/mastage/backend/?action=store-rapport
+Method: POST
+Attributes:
+- stage_id (required): Stage ID
+- fichier (required): File path/name
+Order: stage_id, fichier
+Response: Success/error message
+
+Example:
+fetch('http://localhost/mastage/backend/?action=store-rapport', {
+    method: 'POST',
+    body: JSON.stringify({
+        stage_id: 1,
+        fichier: 'rapport_final.pdf'
+    })
+})
+
+## 4. Update Report
+URL: http://localhost/mastage/backend/?action=update-rapport
+Method: POST
+Attributes:
+- id (required): Report ID
+- fichier: New file path/name
+Order: id, fichier
+Response: Success/error message
+
+Example:
+fetch('http://localhost/mastage/backend/?action=update-rapport', {
+    method: 'POST',
+    body: JSON.stringify({
+        id: 1,
+        fichier: 'updated_rapport.pdf'
+    })
+})
+
+## 5. Delete Report
+URL: http://localhost/mastage/backend/?action=delete-rapport
+Method: POST
+Attributes:
+- id (required): Report ID
+Order: id
+Response: Success/error message
+
+Example:
+fetch('http://localhost/mastage/backend/?action=delete-rapport', {
+    method: 'POST',
+    body: JSON.stringify({id: 1})
+})
+
+================================================================================
+# LOG ENDPOINTS
+================================================================================
+
+## 1. Get All Logs
+URL: http://localhost/mastage/backend/?action=index-log
+Method: GET
+Optional Parameters:
+- utilisateur_id: Filter by user ID
+- date_debut: Start date (YYYY-MM-DD HH:MM:SS)
+- date_fin: End date (YYYY-MM-DD HH:MM:SS)
+Order: utilisateur_id, date_debut, date_fin
+Response: Array of logs
+
+Example:
+fetch('http://localhost/mastage/backend/?action=index-log?utilisateur_id=1&date_debut=2024-01-01')
+
+## 2. Create Log
+URL: http://localhost/mastage/backend/?action=store-log
+Method: POST
+Attributes:
+- utilisateur_id: User ID (optional)
+- action (required): Action description
+Order: utilisateur_id, action
+Response: Success/error message
+
+Example:
+fetch('http://localhost/mastage/backend/?action=store-log', {
+    method: 'POST',
+    body: JSON.stringify({
+        utilisateur_id: 1,
+        action: 'User logged in'
+    })
+})
+
+## 3. Delete Log
+URL: http://localhost/mastage/backend/?action=delete-log
+Method: POST
+Attributes:
+- id (required): Log ID
+Order: id
+Response: Success/error message
+
+Example:
+fetch('http://localhost/mastage/backend/?action=delete-log', {
+    method: 'POST',
+    body: JSON.stringify({id: 1})
+})
+
+## 4. Get Statistics
+URL: http://localhost/mastage/backend/?action=statistics
+Method: GET
+Attributes: None
+Response: System statistics
+
+Example:
+fetch('http://localhost/mastage/backend/?action=statistics')
+
+================================================================================
+# RESPONSE FORMAT
+================================================================================
+
+All responses follow this JSON format:
+
+Success:
+{
+    "status": "success",
+    "data": {...} or [...]
+}
+
+Error:
+{
+    "status": "error",
+    "message": "Error description"
+}
+
+================================================================================
+# IMPORTANT NOTES
+================================================================================
+
+1. All passwords are hashed before storage
+2. Dates must be in YYYY-MM-DD format
+3. All POST requests require Content-Type: application/json header
+4. Parameters are case-sensitive
+5. Required parameters must be provided
+6. Optional parameters can be omitted or set to null
+7. File uploads require separate implementation
+8. Authentication is required for protected routes (to be implemented)
+9. CORS is enabled for all origins
+10. All stored procedures are used internally
